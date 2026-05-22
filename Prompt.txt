@@ -1,0 +1,489 @@
+📱 Flutter App Prompt — "All Calculators"
+
+🧭 Project Overview
+Build a production-grade Flutter mobile application named "All Calculators" — a comprehensive, fully offline calculator hub that covers every major calculator category used in daily life, academics, finance, engineering, health, and more.
+The app must:
+Work 100% offline with no internet dependency whatsoever
+Use a local backend powered by Dart-native logic (no external APIs)
+Be cross-platform: Android & iOS
+Be published-ready: optimized, accessible, and polished
+
+🏗️ Architecture & Tech Stack
+Layer
+Choice
+Framework
+Flutter (latest stable)
+Language
+Dart
+State Management
+Riverpod (or BLoC)
+Local Database
+Hive or Isar (for history, favorites, settings)
+Routing
+GoRouter
+Backend Logic
+Pure Dart classes (all math/logic lives in the app)
+Theme
+Material 3 with custom theming
+Localization
+flutter_localizations (English default, extendable)
+
+All computation logic must be encapsulated in pure Dart service classes — no network calls, no cloud functions, no Firebase. The "backend" is the device itself.
+
+🎨 UI / UX Design Requirements
+Design Language
+Material 3 (Material You) with dynamic color theming
+Support Light Mode and Dark Mode (follows system + manual toggle)
+Custom color seeds per calculator category (e.g., Finance = Green, Health = Red, Engineering = Blue)
+Smooth page transitions and micro-animations
+Adaptive layouts: phones and tablets
+Home Screen
+A visually rich category grid (2 columns) with:
+Category icon (custom SVG or Material icon)
+Category name
+Number of calculators in the category
+Color-coded card per category
+Search bar at the top — fuzzy search across all calculator names
+Favorites strip — horizontally scrollable quick-access row for pinned calculators
+Recent Calculators section (last 5 used, persisted with Hive)
+Floating action button to toggle History panel
+Individual Calculator Screen
+Clean input interface appropriate to the calculator type (number fields, sliders, dropdowns, toggles, date pickers)
+Real-time output (recalculates as user types)
+Copy result button
+Share result button (share as text)
+Calculation history (last 20 results, stored locally)
+Formula info expandable panel explaining how the result is computed
+Breadcrumb navigation: Home → Category → Calculator
+Global Features
+Favorites system — pin any calculator with a ❤️ icon
+Search — global search across all 100+ calculators
+History — global log of recent calculations (timestamp + inputs + result)
+Settings screen: theme toggle, decimal precision (0–10), unit system (metric/imperial), clear history, clear favorites
+Onboarding carousel (3 slides, shown once on first launch)
+
+📂 App Structure
+lib/
+├── main.dart
+├── app.dart                        # App root, theme, router setup
+├── core/
+│   ├── theme/                      # Light/dark themes, color seeds
+│   ├── router/                     # GoRouter configuration
+│   ├── constants/                  # App-wide constants
+│   └── utils/                      # Formatters, validators, helpers
+├── data/
+│   ├── models/                     # Data models (CalculatorResult, HistoryEntry, etc.)
+│   ├── repositories/               # Hive-backed repos (history, favorites, settings)
+│   └── hive_adapters/              # Type adapters for Hive
+├── domain/
+│   └── calculators/                # All calculator logic — one file per calculator
+│       ├── finance/
+│       ├── health/
+│       ├── math/
+│       ├── engineering/
+│       └── ...
+├── presentation/
+│   ├── home/                       # Home screen widgets
+│   ├── category/                   # Category listing screen
+│   ├── calculator/                 # Generic calculator shell + specific screens
+│   ├── favorites/
+│   ├── history/
+│   ├── search/
+│   └── settings/
+└── shared/
+    ├── widgets/                    # Reusable UI components
+    └── providers/                  # Riverpod providers
+
+
+🧮 Calculator Categories & Full List
+1. 💰 Finance & Money (20 calculators)
+#
+Calculator
+1
+Simple Interest
+2
+Compound Interest
+3
+Loan / EMI Calculator
+4
+Mortgage Calculator
+5
+ROI (Return on Investment)
+6
+Break-Even Point
+7
+Profit & Loss
+8
+Discount & Sale Price
+9
+GST / VAT / Tax Calculator
+10
+Currency Converter (offline rates table, manually updated)
+11
+Savings Goal Calculator
+12
+Inflation Calculator
+13
+Net Present Value (NPV)
+14
+Internal Rate of Return (IRR)
+15
+Future Value of Investment
+16
+Credit Card Payoff Calculator
+17
+Rent vs Buy Calculator
+18
+Tip Calculator
+19
+Split Bill Calculator
+20
+Salary / Paycheck Calculator
+
+2. ❤️ Health & Fitness (18 calculators)
+#
+Calculator
+1
+BMI (Body Mass Index)
+2
+BMR (Basal Metabolic Rate)
+3
+TDEE (Total Daily Energy Expenditure)
+4
+Ideal Body Weight
+5
+Body Fat Percentage
+6
+Calorie Intake Calculator
+7
+Water Intake Calculator
+8
+Macronutrient Calculator
+9
+Heart Rate Zones
+10
+VO2 Max Estimator
+11
+One Rep Max (1RM) Calculator
+12
+Running Pace Calculator
+13
+Pregnancy Due Date Calculator
+14
+Ovulation / Fertility Window
+15
+Blood Pressure Classifier
+16
+Waist-to-Hip Ratio
+17
+Sleep Cycle Calculator
+18
+Age Calculator
+
+3. 📐 Math (20 calculators)
+#
+Calculator
+1
+Standard Scientific Calculator
+2
+Fraction Calculator
+3
+Percentage Calculator
+4
+LCM & GCD Calculator
+5
+Prime Number Checker
+6
+Factorial Calculator
+7
+Fibonacci Sequence Generator
+8
+Power & Exponent
+9
+Square Root / Cube Root
+10
+Logarithm Calculator (log, ln)
+11
+Quadratic Equation Solver
+12
+Matrix Calculator (2×2 and 3×3)
+13
+Statistics Calculator (mean, median, mode, SD)
+14
+Permutation & Combination
+15
+Ratio & Proportion
+16
+Average Calculator
+17
+Number Base Converter (Binary, Octal, Hex, Decimal)
+18
+Modulo Calculator
+19
+Random Number Generator
+20
+Roman Numeral Converter
+
+4. 📏 Unit Converter (15 categories, each a calculator)
+#
+Unit Category
+1
+Length (mm, cm, m, km, in, ft, mi)
+2
+Weight / Mass
+3
+Temperature (°C, °F, K)
+4
+Area
+5
+Volume
+6
+Speed
+7
+Time
+8
+Energy
+9
+Power
+10
+Pressure
+11
+Data Storage (B, KB, MB, GB, TB)
+12
+Fuel Economy (MPG, L/100km)
+13
+Angle (degrees, radians, gradians)
+14
+Force
+15
+Frequency
+
+5. 🔬 Science & Engineering (15 calculators)
+#
+Calculator
+1
+Ohm's Law Calculator (V, I, R, P)
+2
+Resistor Color Code Calculator
+3
+Capacitor Charge/Discharge
+4
+Frequency & Wavelength
+5
+Decibel (dB) Calculator
+6
+Power Factor Calculator
+7
+Force / Newton's Second Law
+8
+Kinetic & Potential Energy
+9
+Projectile Motion Calculator
+10
+Density Calculator
+11
+Pressure / Pascal's Law
+12
+Ideal Gas Law (PV = nRT)
+13
+Molar Mass Calculator
+14
+pH / Acid-Base Calculator
+15
+Half-Life / Radioactive Decay
+
+6. 🏗️ Construction & Civil (12 calculators)
+#
+Calculator
+1
+Concrete Volume Calculator
+2
+Brick & Mortar Estimator
+3
+Paint Area Calculator
+4
+Tile / Flooring Calculator
+5
+Roof Area Calculator
+6
+Stairs Calculator
+7
+Beam Load Calculator
+8
+Excavation Volume
+9
+Sand & Gravel Estimator
+10
+Pipe Volume Calculator
+11
+Retaining Wall Calculator
+12
+Room Area & Perimeter
+
+7. 🎓 Education & Academic (10 calculators)
+#
+Calculator
+1
+GPA Calculator
+2
+Grade / Marks Percentage
+3
+CGPA to Percentage
+4
+Weighted Average Grade
+5
+Z-Score Calculator
+6
+Standard Deviation Calculator
+7
+Confidence Interval Calculator
+8
+Probability Calculator
+9
+T-Test Calculator
+10
+Sample Size Calculator
+
+8. 📅 Date & Time (8 calculators)
+#
+Calculator
+1
+Date Difference Calculator
+2
+Add / Subtract Days
+3
+Age Calculator (precise: years, months, days, Hours, minutes)
+4
+Day of Week Finder
+5
+Time Zone Converter (offline table)
+6
+Business Days Calculator
+7
+Countdown Timer
+8
+Unix Timestamp Converter
+
+9. 🍳 Cooking & Kitchen (6 calculators)
+#
+Calculator
+1
+Recipe Ingredient Scaler
+2
+Cooking Unit Converter
+3
+Baking Substitution Calculator
+4
+Calorie per Recipe
+5
+Coffee Ratio Calculator
+6
+Yeast Conversion Calculator
+
+10. 🌱 Environment & Energy (6 calculators)
+#
+Calculator
+1
+Carbon Footprint Estimator
+2
+Solar Panel Output Calculator
+3
+Electricity Bill Calculator
+4
+Water Usage Calculator
+5
+Fuel Cost Calculator
+6
+Tree Planting Offset Calculator
+
+
+⚙️ Local Backend Architecture
+All business logic lives in pure Dart service classes under lib/domain/calculators/. There is zero reliance on any remote server.
+Pattern for Each Calculator
+// Example: lib/domain/calculators/finance/compound_interest_calculator.dart
+
+class CompoundInterestCalculator {
+  /// All fields are validated before computation.
+  CompoundInterestResult calculate({
+    required double principal,
+    required double annualRate,     // as percentage e.g. 5.0
+    required int timesCompounded,   // per year
+    required double years,
+  }) {
+    final r = annualRate / 100;
+    final amount = principal * pow(1 + r / timesCompounded, timesCompounded * years);
+    final interest = amount - principal;
+    return CompoundInterestResult(
+      totalAmount: amount,
+      interestEarned: interest,
+      formula: 'A = P(1 + r/n)^(nt)',
+    );
+  }
+}
+
+Each calculator must:
+Accept strongly-typed inputs with validation
+Return a Result model (not a raw number)
+Include the formula string used
+Include step-by-step breakdown (optional, for educational panel)
+Be unit-tested (provide test file alongside)
+Local Persistence (Hive)
+// Boxes
+- 'history'    → List<HistoryEntry>  (max 500 entries, FIFO pruning)
+- 'favorites'  → List<String>        (calculator IDs)
+- 'settings'   → SettingsModel       (theme, precision, unit system)
+
+
+📋 Calculator Input Component Library
+Build these reusable input widgets used across calculators:
+Widget
+Usage
+NumberInputField
+Numeric keyboard, unit label suffix, validation
+PercentageSlider
+For rates (0–100%) with live label
+UnitDropdown
+Dropdown selector for unit choices
+DatePickerField
+For date-based calculators
+ToggleSwitch
+Binary options (e.g., Metric/Imperial)
+ResultCard
+Displays primary result with copy button
+FormulaExpander
+Collapsible panel showing formula + steps
+HistoryTile
+Single row in history list
+
+
+🧪 Testing Requirements
+Unit tests for every calculator's calculate() method
+At least 3 test cases per calculator: typical, edge, boundary
+Widget tests for ResultCard, NumberInputField, HomeScreen
+Integration test for navigation flow: Home → Category → Calculator → History
+
+🚀 Deliverables
+Full Flutter project (runnable with flutter run)
+All 130+ calculator logic classes with result models
+Complete UI for all screens listed above
+Hive persistence for history, favorites, settings
+Unit tests for all domain logic
+README.md with:
+Project setup instructions
+Architecture overview diagram
+How to add a new calculator
+How to build for release (APK / IPA)
+
+✅ Quality Checklist
+[ ] Works fully offline — no network calls anywhere
+[ ] All 130+ calculators implemented and functional
+[ ] Real-time calculation (no Submit button needed for most)
+[ ] History persists across app restarts
+[ ] Favorites persist across app restarts
+[ ] Search returns correct results instantly
+[ ] Dark mode renders correctly
+[ ] No hardcoded strings (use constants or l10n)
+[ ] No memory leaks (dispose controllers)
+[ ] Handles division by zero and invalid inputs gracefully
+[ ] All calculator results are accurate to at least 10 decimal places internally
+[ ] App size under 30 MB
